@@ -5,7 +5,6 @@ using UnityEngine;
 public class carController : MonoBehaviour
 {
     public float carSpeed;
-    public float maxPos = 2.5f;
 
     Vector3 position;
 
@@ -18,9 +17,14 @@ public class carController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if (Time.time <= 15){
+            carSpeed += 0.2f*Time.deltaTime;
+        }
+
         position.x += Input.GetAxis("Horizontal") * carSpeed * Time.deltaTime;
 
-        position.x = Mathf.Clamp(position.x, -2.4f, 2.5f);
+        position.x = Mathf.Clamp(position.x, -1.65f, 1.8f);
 
         transform.position = position;
     }

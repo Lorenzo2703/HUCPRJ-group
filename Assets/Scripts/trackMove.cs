@@ -18,9 +18,9 @@ public class trackMove : MonoBehaviour
     void Update()
     {
 
-        if (Time.time <= 12){
-            speed += 0.1f*Time.deltaTime;
-        }
+        // if (Time.time <= 20){
+            speed += 0.05f*Time.deltaTime;
+        //}
         
 
         

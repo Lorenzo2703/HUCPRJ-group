@@ -145,7 +145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3796007259350987265, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.46
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 3796007259350987265, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: m_LocalPosition.z
@@ -322,8 +322,11 @@ MonoBehaviour:
   - {fileID: 1267577113}
   - {fileID: 137633763}
   - {fileID: 676746386}
-  maxPso: 2.2
-  delayTimer: 2.2
+  xPos:
+  - -1
+  - -0.5
+  - 0.5
+  - 1
 --- !u!1001 &1184929476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -345,7 +348,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8276091328248999550, guid: 79f403f96465032489d8679ff53be45c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 16.88
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 8276091328248999550, guid: 79f403f96465032489d8679ff53be45c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -672,7 +675,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136733487}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.07, y: -3.73, z: 0}
+  m_LocalPosition: {x: -1.3, y: -3.73, z: 0}
   m_LocalScale: {x: 0.60225, y: 0.60225, z: 0.60225}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -692,7 +695,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   carSpeed: 5
-  maxPos: 2.5
 --- !u!50 &2136733491
 Rigidbody2D:
   serializedVersion: 4
@@ -752,12 +754,20 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4395548719722181232, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4395548719722181232, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4395548719722181232, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.52
       objectReference: {fileID: 0}
     - target: {fileID: 4395548719722181232, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.64
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4395548719722181232, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -794,6 +804,14 @@ PrefabInstance:
     - target: {fileID: 4395548719722181235, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
       propertyPath: m_Name
       value: RedCar Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298733355258931453, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
+      propertyPath: m_Size.x
+      value: 0.85491776
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298733355258931453, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.020347297
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 122e62a0be54e3d479b9b89c4384336a, type: 3}

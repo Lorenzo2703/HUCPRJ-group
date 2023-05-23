@@ -6,15 +6,19 @@ public class carSpawner : MonoBehaviour
 {
     public GameObject[] cars;
     int carNo;
-    public float maxPso=2.2f;
-    public float delayTimer=2f;
+    int lane;
     float timer;
+    public float[] xPos;
 
+    System.Random random = new System.Random(); 
+
+
+    
     // Start is called before the first frame update
     void Start()
     {
-        timer = delayTimer;
-
+        timer = 9.0f;
+        xPos = new float[4]{-1.35f, -0.45f, 0.5f, 1.45f};
     }
 
     // Update is called once per frame
@@ -23,10 +27,12 @@ public class carSpawner : MonoBehaviour
         timer -= Time.deltaTime;
         if( timer <= 0)
         {
-            Vector3 carPos = new Vector3(Random.Range(-1.4f, 1.5f), transform.position.y, transform.position.z);
             carNo = Random.Range(0,3);
+            lane = Random.Range(0,3);
+            Vector3 carPos = new Vector3(xPos[lane] , transform.position.y, transform.position.z);
             Instantiate(cars[carNo], carPos, transform.rotation);
-            timer = delayTimer;
+          
+            timer =  (float)random.NextDouble() * (2.0f - 0.8f) + 0.8f;
 
         }
     }
