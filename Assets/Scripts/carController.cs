@@ -5,12 +5,13 @@ using UnityEngine;
 public class carController : MonoBehaviour
 {
     public float carSpeed;
-
     Vector3 position;
+    UiManager ui;
 
     // Start is called before the first frame update
     void Start()
     {
+        ui = GameObject.FindObjectOfType<UiManager>();
         position = transform.position;
     }
 
@@ -32,6 +33,7 @@ public class carController : MonoBehaviour
     void OnCollisionEnter2D(Collision2D col){
         if (col.gameObject.tag == "Enemy Car"){
             Destroy (gameObject);
+            ui.GameOverActivated();
         }
     }
 }
