@@ -10,6 +10,7 @@ public class carController : MonoBehaviour
     public float carSpeed;
     Vector3 position;
     UiManager ui;
+    public AudioManager am;
     private KeywordRecognizer keywordRecognizer;
     private Dictionary<string, Action> actions = new Dictionary<string, Action>();
 
@@ -21,6 +22,7 @@ public class carController : MonoBehaviour
         keywordRecognizer = new KeywordRecognizer(actions.Keys.ToArray());
         keywordRecognizer.OnPhraseRecognized += RecognizedSpeech;
         ui = GameObject.FindObjectOfType<UiManager>();
+        am = GameObject.FindObjectOfType<AudioManager>();
         position = transform.position;
         keywordRecognizer.Start();
     }
@@ -31,30 +33,31 @@ public class carController : MonoBehaviour
         actions[speech.text].Invoke();
     }
 
-    private void Left()
+    void Update()
     {
-        if (Time.time <= 15)
-        {
-            carSpeed += 0.2f * Time.deltaTime;
+
+        if (Time.time <= 15){
+            carSpeed += 0.2f*Time.deltaTime;
         }
 
-        position.x = -2;
+        position.x += Input.GetAxis("Horizontal") * carSpeed * Time.deltaTime;
         position.x = Mathf.Clamp(position.x, -1.65f, 1.8f);
 
         transform.position = position;
+
+    }
+
+
+    private void Left()
+    {
+        position.x += -0.9f;
+        
     }
 
     private void Right()
     {
-        if (Time.time <= 15)
-        {
-            carSpeed += 0.2f * Time.deltaTime;
-        }
-
-        position.x = 2;
-        position.x = Mathf.Clamp(position.x, -1.65f, 1.8f);
-
-        transform.position = position;
+        position.x += 0.9f;
+   
     }
 
     void OnCollisionEnter2D(Collision2D col)
@@ -62,6 +65,7 @@ public class carController : MonoBehaviour
         if (col.gameObject.tag == "Enemy Car")
         {
             Destroy(gameObject);
+            am.crashSound.Play();
             ui.GameOverActivated();
         }
     }
