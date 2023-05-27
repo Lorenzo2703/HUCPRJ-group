@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class EnemyCarMove : MonoBehaviour
 {
-    public float speed = 10.0f;
+    public float speed = 2.0f;
 
     // Start is called before the first frame update
     void Start()
     {
-        speed = 10.0f;  
+        speed = 5.0f;  
     }
 
     // Update is called once per frame

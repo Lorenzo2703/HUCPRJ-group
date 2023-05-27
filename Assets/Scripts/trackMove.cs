@@ -11,7 +11,7 @@ public class trackMove : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        speed = 0.1f;
+        speed = 0.02f;
     }
 
     // Update is called once per frame
@@ -19,7 +19,7 @@ public class trackMove : MonoBehaviour
     {
 
         // if (Time.time <= 20){
-            speed += 0.05f*Time.deltaTime;
+            speed += 0.03f*Time.deltaTime;
         //}
         
 

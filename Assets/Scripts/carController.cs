@@ -36,8 +36,8 @@ public class carController : MonoBehaviour
     void Update()
     {
 
-        if (Time.time <= 15){
-            carSpeed += 0.2f*Time.deltaTime;
+        if (Time.time <= 20){
+            carSpeed += 0.1f*Time.deltaTime;
         }
 
         position.x += Input.GetAxis("Horizontal") * carSpeed * Time.deltaTime;
