@@ -13,11 +13,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4044686691840212372, guid: b97ed0755188b974db1691c6185f0fae, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4044686691840212372, guid: b97ed0755188b974db1691c6185f0fae, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4044686691840212372, guid: b97ed0755188b974db1691c6185f0fae, type: 3}
       propertyPath: m_LocalPosition.x
@@ -65,7 +65,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 31ce0309a8f1803469f30aab27c59bec, type: 3}
     - target: {fileID: 4044686691840212375, guid: b97ed0755188b974db1691c6185f0fae, type: 3}
       propertyPath: m_Name
-      value: Truck
+      value: Truck Variant
       objectReference: {fileID: 0}
     - target: {fileID: 8505816853626545945, guid: b97ed0755188b974db1691c6185f0fae, type: 3}
       propertyPath: m_Size.x

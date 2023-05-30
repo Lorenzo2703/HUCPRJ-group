@@ -17,11 +17,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3796007259350987265, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3796007259350987265, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3796007259350987265, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: m_LocalPosition.x
@@ -70,6 +70,14 @@ PrefabInstance:
     - target: {fileID: 3796007259350987267, guid: 92908de708170f444937b94f7bc67204, type: 3}
       propertyPath: speed
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8828469501452953740, guid: 92908de708170f444937b94f7bc67204, type: 3}
+      propertyPath: m_Size.x
+      value: 0.83989185
+      objectReference: {fileID: 0}
+    - target: {fileID: 8828469501452953740, guid: 92908de708170f444937b94f7bc67204, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.027860254
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 92908de708170f444937b94f7bc67204, type: 3}

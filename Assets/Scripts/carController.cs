@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Windows.Speech;
+using UnityEngine.UI;
 
 public class carController : MonoBehaviour
 {
@@ -11,27 +11,20 @@ public class carController : MonoBehaviour
     Vector3 position;
     UiManager ui;
     public AudioManager am;
-    private KeywordRecognizer keywordRecognizer;
-    private Dictionary<string, Action> actions = new Dictionary<string, Action>();
+
+    
 
     // Start is called before the first frame update
     void Start()
     {
-        actions.Add("Left", Left);
-        actions.Add("Right", Right);
-        keywordRecognizer = new KeywordRecognizer(actions.Keys.ToArray());
-        keywordRecognizer.OnPhraseRecognized += RecognizedSpeech;
+      
         ui = GameObject.FindObjectOfType<UiManager>();
         am = GameObject.FindObjectOfType<AudioManager>();
         position = transform.position;
-        keywordRecognizer.Start();
+        
     }
 
-    private void RecognizedSpeech(PhraseRecognizedEventArgs speech)
-    {
-        Debug.Log(speech.text);
-        actions[speech.text].Invoke();
-    }
+    
 
     void Update()
     {
@@ -48,15 +41,15 @@ public class carController : MonoBehaviour
     }
 
 
-    private void Left()
+    public void Left()
     {
-        position.x += -0.9f;
+        position.x += -0.9f*Time.deltaTime;
         
     }
 
-    private void Right()
+    public void Right()
     {
-        position.x += 0.9f;
+        position.x += 0.9f*Time.deltaTime;
    
     }
 
@@ -69,4 +62,6 @@ public class carController : MonoBehaviour
             ui.GameOverActivated();
         }
     }
+
+
 }
