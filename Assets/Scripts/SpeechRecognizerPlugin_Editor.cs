@@ -6,7 +6,7 @@ public class SpeechRecognizerPlugin_Editor : SpeechRecognizerPlugin
     public SpeechRecognizerPlugin_Editor(string gameObjectName) : base(gameObjectName) { }
 
     private bool isContinuous = false;
-    public UiManager speechRecognizer; 
+    public carController speechRecognizer; 
     
     protected override void SetUp()
     {
@@ -15,7 +15,7 @@ public class SpeechRecognizerPlugin_Editor : SpeechRecognizerPlugin
 
     public override void StartListening()
     {
-        speechRecognizer = GameObject.FindObjectOfType<UiManager>();
+        speechRecognizer = GameObject.FindObjectOfType<carController>();
 
         if (this.isContinuous)
             speechRecognizer.OnResult("continuous listening test~continuous listening test~continuous listening test");

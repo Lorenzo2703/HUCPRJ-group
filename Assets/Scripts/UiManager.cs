@@ -5,153 +5,125 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using static SpeechRecognizerPlugin;
 
-// using UnityEngine.Windows.Speech;
+public class UiManager: MonoBehaviour {
 
-public class UiManager : MonoBehaviour
-{
+  public Text scoreText;
 
-    public Text scoreText;
-    public Text text;
+  int score;
+  int highScore;
+  bool gameOver;
+  carController car;
+  public Button[] buttons;
+  
+  public bool useGyroscope = false;
+  public bool useTouch = true;
+  public bool useVoice = false;
 
-    int score;
-    bool gameOver;
-    public Button[] buttons;
-    private SpeechRecognizerPlugin plugin = null;
-    carController car;
-    
-    // private KeywordRecognizer keywordRecognizer;
-    // private Dictionary<string, Action> actions = new Dictionary<string, Action>();
-    
+  // Start is called before the first frame update
+  void Start() {
+    score = 0;
+    highScore = PlayerPrefs.GetInt("highScore");
+    gameOver = false;
+    InvokeRepeating("UpdateScore", 1.0f, 0.5f);
+    car = GameObject.FindObjectOfType <carController> ();
+    SetActive(PlayerPrefs.GetInt("Active"));
+    ChangeColor(PlayerPrefs.GetInt("index"));
+  }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        plugin = SpeechRecognizerPlugin.GetPlatformPluginVersion(this.gameObject.name);
-        car = GameObject.FindWithTag("Player").GetComponent<carController>();
-        plugin.StartListening(true, "en-US");
-        score=0;  
-        gameOver = false;
-        InvokeRepeating("UpdateScore", 1.0f, 0.5f); 
+  // Update is called once per frame
+  void Update() {
+    scoreText.text = "HighScore:"+highScore+"\nScore: " + score;
+  }
 
-        // actions.Add("Left", Left);
-        // actions.Add("Right", Right);
-        // keywordRecognizer = new KeywordRecognizer(actions.Keys.ToArray());
-        // keywordRecognizer.OnPhraseRecognized += RecognizedSpeech;
-        // keywordRecognizer.Start();
+  void UpdateScore() {
+    if (!gameOver) {
+      score += 1;
+    }
+  }
+
+  public void GameOverActivated() {
+    gameOver = true;
+    if (score > highScore) {
+      highScore = score;
+      PlayerPrefs.SetInt("highScore", highScore);
+    }
+    for(int i = 0; i < buttons.Length; i++) {
+      buttons[i].gameObject.SetActive(true);
+      #if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WEBGL
+      if (i == 4) {
+        buttons[i].gameObject.SetActive(false);
+      }
+      #endif
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        scoreText.text = "Score: " + score;
-    }
+  }
 
-    // private void RecognizedSpeech(PhraseRecognizedEventArgs speech)
-    // {
-    //     Debug.Log(speech.text);
-    //     actions[speech.text].Invoke();
-    // }
+  public void Pause() {
+    Time.timeScale = Time.timeScale == 1 ? 0 : 1;
+  }
 
-    void UpdateScore(){
-        
-        if(!gameOver){
-            score += 1;
-        }
-    }
+  public void Play() {
+    SceneManager.LoadScene("SampleScene");
+  }
 
-    //  public void Left()
-    // {
-    //      car.Left();        
-    // }
+  public void Menu() {
+    SceneManager.LoadScene("MenuScene");
+  }
 
-    // public void Right()
-    // {
-    //         Debug.Log("Right");
-    //         car.Right();
-    // }
+  public void Quit() {
+    Application.Quit();
+  }
 
-    public void GameOverActivated()
-    {
-        gameOver = true;
-        foreach (Button button in buttons)
-        {
-            button.gameObject.SetActive(true);
-        }
-        
-
-    }
-
-    public void Pause()
-    {
-        if (Time.timeScale == 1)
-        {
-            Time.timeScale = 0;
-        }
-        else if (Time.timeScale == 0)
-        {
-            Time.timeScale = 1;
-        }
-
-    }
-
-    public void Play()
-    {
-        SceneManager.LoadScene("SampleScene");
-    }
-
-    public void Menu()
-    {
-        SceneManager.LoadScene("MenuScene");
-    }
-
-    public void Quit()
-    {
-        Application.Quit();
-    }
-
-    public void OnResult(string recognizedResult){
-
-    char[] delimiterChars = { '~' };
-    string[] results = recognizedResult.Split(delimiterChars);
-    Debug.Log(results[results.Length-1]);
-
-    text.text = results[results.Length-1];
-
-
-    if(results[results.Length-1].ToLower()=="right"){
-        car.Right();
-    }
-    else if(results[results.Length-1].ToLower()=="left"){
-        car.Left();
-       }
-    else if(results[results.Length-1].ToLower()=="play"){
-        SceneManager.LoadScene("SampleScene");
-    }
-    else if(results[results.Length-1].ToLower()=="menu"){
-        SceneManager.LoadScene("MenuScene");
-    }
-    else if(results[results.Length-1].ToLower()=="quit"){
-         Application.Quit();
-    }
+  public void ChangeColor(int index) {
+    PlayerPrefs.SetInt("index", index);
+    switch (index)
+  {
+    case 3: 
+    buttons[index].GetComponent <Image> ().color = Color.white;
+    buttons[index+1].GetComponent <Image> ().color = Color.gray;
+    buttons[index+2].GetComponent <Image> ().color = Color.gray;    
+    SetActive(0);     
+        break;
+    case 4:
+    buttons[index].GetComponent <Image> ().color = Color.white;
+    buttons[index-1].GetComponent <Image> ().color = Color.gray;
+    buttons[index+1].GetComponent <Image> ().color = Color.gray;
+    SetActive(1);
+        break;
+    case 5:
+    buttons[index].GetComponent <Image> ().color = Color.white;
+    buttons[index-1].GetComponent <Image> ().color = Color.gray;
+    buttons[index-2].GetComponent <Image> ().color = Color.gray;
+    SetActive(2);    
+        break;
+    default:
+        break;
 }
+   }
 
-public void OnError(string recognizedError)
-{
-    ERROR error = (ERROR)int.Parse(recognizedError);
-    switch (error)
-    {
-        case ERROR.UNKNOWN:
-            Debug.Log("<b>ERROR: </b> Unknown");
-            break;
-        case ERROR.INVALID_LANGUAGE_FORMAT:
-            Debug.Log("<b>ERROR: </b> Language format is not valid");
-            break;
-        default:
-            break;
-    }
+   public void SetActive(int index) {
+    PlayerPrefs.SetInt("Active", index);
+
+    switch (index)
+  {
+    case 0:
+    useGyroscope = false;
+    useTouch = false;
+    useVoice = true;
+        break;
+    case 1:
+    useGyroscope = true;
+    useTouch = false;
+    useVoice = false;
+        break;
+    case 2:
+    useGyroscope = false;
+    useTouch = true;
+    useVoice = false;
+        break;
+    default:
+        break;
+  }
 }
-
-
 }
