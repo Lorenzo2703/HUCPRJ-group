@@ -17,7 +17,7 @@ public class carController: MonoBehaviour {
   Vector3 position;
   UiManager ui;
   public AudioManager am;
-  public Text text ;
+
   #if UNITY_ANDROID || UNITY_IOS
   private SpeechRecognizerPlugin plugin = null;
   #endif
@@ -26,6 +26,7 @@ public class carController: MonoBehaviour {
   private KeywordRecognizer keywordRecognizer;
   private Dictionary <string, Action> actions = new Dictionary <string, Action> ();
   #endif
+
 
   // Start is called before the first frame update
   void Start() {
@@ -47,7 +48,7 @@ public class carController: MonoBehaviour {
     plugin = SpeechRecognizerPlugin.GetPlatformPluginVersion(this.gameObject.name);
     plugin.StartListening(true, "en-EN");
     #endif
-
+    position.y= -3.7f;
     position = transform.position;
 
   }
@@ -100,9 +101,6 @@ public class carController: MonoBehaviour {
     };
     string[] results = recognizedResult.Split(delimiterChars);
 
-    #if UNITY_ANDROID || UNITY_IOS
-    text.text = results[results.Length - 1];
-    #endif
 
     if (results[results.Length - 1].ToLower().Contains("right")) {
       position.x += 0.9f;
@@ -118,17 +116,7 @@ public class carController: MonoBehaviour {
   }
 
   public void OnError(string recognizedError) {
-    ERROR error = (ERROR) int.Parse(recognizedError);
-    switch (error) {
-    case ERROR.UNKNOWN:
-      Debug.Log("<b>ERROR: </b> Unknown");
-      break;
-    case ERROR.INVALID_LANGUAGE_FORMAT:
-      Debug.Log("<b>ERROR: </b> Language format is not valid");
-      break;
-    default:
-      break;
-    }
+    Debug.Log(recognizedError);
   }
 
 

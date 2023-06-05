@@ -32,7 +32,7 @@ public class carSpawner : MonoBehaviour
             Vector3 carPos = new Vector3(xPos[lane] , transform.position.y, transform.position.z);
             Instantiate(cars[carNo], carPos, transform.rotation);
           
-            timer =  (float)random.NextDouble() + 0.4f;
+            timer =  (float)random.NextDouble() + 1.5f;
         }
     }
 }
